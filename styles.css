@@ -40,14 +40,14 @@ body::after {
   background: var(--tebhos-scrim);
 }
 
-/* 2. Profil, modal, menü, tooltip, nav ve header HARİÇ ana akış/sohbet katmanlarını şeffaf yap */
+/* 2. Profil, modal, menü, otomatik tamamlama (@ / #), tooltip, nav ve header HARİÇ ana akış/sohbet katmanlarını şeffaf yap */
 #root,
 #app-mount,
 main,
 section,
 aside,
 aside > div,
-div:not(nav):not(nav *):not(header):not(header *):not([role="dialog"]):not([role="dialog"] *):not([aria-modal="true"]):not([aria-modal="true"] *):not([role="menu"]):not([role="menu"] *):not([role="tooltip"]):not([role="tooltip"] *):not([class*="tooltip" i]):not([class*="tooltip" i] *):not([class*="modal" i]):not([class*="modal" i] *):not([class*="profile" i]):not([class*="profile" i] *):not([class*="popout" i]):not([class*="popout" i] *):not([class*="popover" i]):not([class*="popover" i] *):not([class*="dropdown" i]):not([class*="dropdown" i] *):not([class*="invite" i]):not([class*="invite" i] *):not([class*="embed" i]):not([class*="embed" i] *):not([class*="card" i]):not([class*="card" i] *):not([class*="preview" i]):not([class*="preview" i] *):not([class*="badge" i]):not([class*="avatar" i]):not([class*="banner" i]):not([class*="status" i]):not([class*="toast" i]) {
+div:not(nav):not(nav *):not(header):not(header *):not([role="dialog"]):not([role="dialog"] *):not([aria-modal="true"]):not([aria-modal="true"] *):not([role="menu"]):not([role="menu"] *):not([role="listbox"]):not([role="listbox"] *):not([role="option"]):not([role="option"] *):not([role="tooltip"]):not([role="tooltip"] *):not([class*="tooltip" i]):not([class*="tooltip" i] *):not([class*="modal" i]):not([class*="modal" i] *):not([class*="profile" i]):not([class*="profile" i] *):not([class*="popout" i]):not([class*="popout" i] *):not([class*="popover" i]):not([class*="popover" i] *):not([class*="dropdown" i]):not([class*="dropdown" i] *):not([class*="autocomplete" i]):not([class*="autocomplete" i] *):not([class*="suggest" i]):not([class*="suggest" i] *):not([class*="listbox" i]):not([class*="listbox" i] *):not([class*="popup" i]):not([class*="popup" i] *):not([class*="picker" i]):not([class*="picker" i] *):not([class*="typeahead" i]):not([class*="typeahead" i] *):not([class*="bottom-full" i]):not([class*="bottom-full" i] *):not([class*="shadow-lg" i]):not([class*="shadow-lg" i] *):not([class*="shadow-xl" i]):not([class*="shadow-xl" i] *):not([class*="shadow-2xl" i]):not([class*="shadow-2xl" i] *):not([class*="z-40" i]):not([class*="z-40" i] *):not([class*="z-50" i]):not([class*="z-50" i] *):not([class*="invite" i]):not([class*="invite" i] *):not([class*="embed" i]):not([class*="embed" i] *):not([class*="card" i]):not([class*="card" i] *):not([class*="preview" i]):not([class*="preview" i] *):not([class*="badge" i]):not([class*="avatar" i]):not([class*="banner" i]):not([class*="status" i]):not([class*="toast" i]) {
   background-color: transparent !important;
 }
 
