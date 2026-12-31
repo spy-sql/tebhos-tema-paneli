@@ -125,8 +125,18 @@ nav [class*="bg-black"] {
 [data-flx^="ui.base-avatar"] [class*="typingBubble" i] {
   background-color: var(--avatar-status-color, var(--status-online, #23a55a)) !important;
 }
-[data-flx^="ui.base-avatar"] [class*="typingDot" i] {
+[data-flx^="ui.base-avatar"] [class*="typingDots" i] {
+  background: transparent !important;
+}
+[data-flx^="ui.base-avatar"] [class*="typingDot" i]:not([class*="typingDots" i]) {
   background-color: #ffffff !important;
+  border-radius: 50% !important;
+}
+
+/* Yazıyor göstergesi gecikmeden ve sabit belirsin: avatar durum kutusunun boyut/konum geçişlerini kapat */
+[data-flx^="ui.base-avatar"] [class*="statusContainer" i],
+[data-flx^="ui.base-avatar"] [class*="animatedMaskShape" i] {
+  transition: none !important;
 }
 
 /* Seçim ve kaydırma çubukları */
