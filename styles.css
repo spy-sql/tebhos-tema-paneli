@@ -85,12 +85,14 @@ em-emoji-picker,
   z-index: 99999 !important;
 }
 
-/* Sohbetteki tarih ayırıcılarının (31 Aralık 2026 Perşembe) siyah kutusunu kaldır */
+/* Sohbetteki tarih ayırıcılarının (31 Aralık 2026 Perşembe) ve avatar durum/yazıyor kutusunun siyah arka planını kaldır */
 [role="separator"],
 [role="separator"] *,
 [class*="divider" i] > span,
 [class*="nameplate" i] *,
 [class*="typing" i],
+[data-flx="ui.base-avatar.status-container"],
+[class*="statusContainer"],
 main textarea,
 main [contenteditable="true"],
 main [role="textbox"],
