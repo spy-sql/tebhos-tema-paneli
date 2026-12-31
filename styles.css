@@ -10,8 +10,11 @@
   --tebhos-scrim: rgba(8, 10, 16, 0.52);
 }
 
-/* 1. Duvar kağıdını en alta yerleştir (GPU katmanında, tek katman olarak) */
-html,
+/* 1. Duvar kağıdını en alta yerleştir */
+html {
+  background: #0b0d12 !important;
+}
+
 body {
   background: transparent !important;
 }
@@ -20,17 +23,18 @@ body::before {
   content: "";
   position: fixed;
   inset: 0;
-  z-index: -1;
+  z-index: 0;
   pointer-events: none;
   background-image: linear-gradient(var(--tebhos-scrim), var(--tebhos-scrim)), var(--tebhos-wallpaper);
   background-position: center;
   background-repeat: no-repeat;
   background-size: var(--tebhos-wallpaper-size);
   opacity: var(--tebhos-wallpaper-opacity);
-  transform: translateZ(0);
-  will-change: transform;
-  backface-visibility: hidden;
-  contain: strict;
+}
+
+#root,
+#app-mount {
+  position: relative;
 }
 
 /* 2. Profil, modal, menü, otomatik tamamlama (@ / #), tooltip, nav ve header HARİÇ ana akış/sohbet katmanlarını şeffaf yap */
