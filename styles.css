@@ -84,7 +84,9 @@ em-emoji-picker,
 /* Sohbetteki tarih ayırıcılarının (31 Aralık 2026 Perşembe) siyah kutusunu kaldır */
 [role="separator"],
 [role="separator"] *,
-[class*="divider" i] > span {
+[class*="divider" i] > span,
+[class*="nameplate" i] *,
+[class*="typing" i] {
   background-color: transparent !important;
 }
 
