@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>tebhos — Tema & Duvar Kağıdı Paneli</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Arka Plan Duvar Kağıdı Katmanları -->
+  <div id="wallpaper-layer" aria-hidden="true"></div>
+  <div id="wallpaper-overlay" aria-hidden="true"></div>
+
+  <div class="app-shell">
+    <!-- Sol Menü -->
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-logo">T</div>
+        <div class="brand-text">
+          <span class="brand-name">tebhos</span>
+          <span class="brand-tag">Tema &amp; Duvar Kağıdı</span>
+        </div>
+      </div>
+
+      <nav class="nav-list" aria-label="Ana Menü">
+        <button class="nav-item active" data-tab="customizer">
+          <span class="nav-icon">🎨</span>
+          <span>Tema &amp; Duvar Kağıdı</span>
+        </button>
+        <button class="nav-item" data-tab="overview">
+          <span class="nav-icon">📊</span>
+          <span>Önizleme Paneli</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <button id="btn-export" class="btn btn-ghost btn-sm" title="Tema ayarlarını JSON olarak indir">
+          ⬇️ Dışa Aktar
+        </button>
+        <label class="btn btn-ghost btn-sm" title="JSON tema dosyası yükle">
+          ⬆️ İçe Aktar
+          <input id="input-import" type="file" accept="application/json" hidden />
+        </label>
+        <button id="btn-reset" class="btn btn-danger btn-sm">
+          ↺ Varsayılana Sıfırla
+        </button>
+      </div>
+    </aside>
+
+    <!-- Ana İçerik -->
+    <main class="main-content">
+      <header class="topbar">
+        <div>
+          <h1 id="page-title">Tema &amp; Duvar Kağıdı Özelleştirici</h1>
+          <p class="subtitle">Renklerini seç, kendi duvar kağıdını yükle ve paneli anında kişiselleştir.</p>
+        </div>
+        <div class="topbar-actions">
+          <span id="active-theme-badge" class="badge">Gece Mavisi</span>
+        </div>
+      </header>
+
+      <!-- Sekme 1: Tema & Duvar Kağıdı Özelleştirici -->
+      <section id="tab-customizer" class="tab-panel active">
+        <div class="grid-2">
+          <!-- Sol Kolon: Hazır Temalar & Özel Renkler -->
+          <div class="card">
+            <div class="card-header">
+              <h2>🎨 Hazır Temalar</h2>
+              <span class="hint">Tek tıkla uygula</span>
+            </div>
+            <div id="preset-themes" class="preset-grid"></div>
+
+            <hr class="divider" />
+
+            <div class="card-header">
+              <h2>🖌️ Özel Renkler &amp; Cam Efekti</h2>
+              <span class="hint">Canlı güncellenir</span>
+            </div>
+
+            <div class="color-grid">
+              <label class="color-field">
+                <span>Vurgu Rengi</span>
+                <div class="color-input-wrap">
+                  <input type="color" id="color-accent" />
+                  <code id="hex-accent"></code>
+                </div>
+              </label>
+
+              <label class="color-field">
+                <span>Arka Plan</span>
+                <div class="color-input-wrap">
+                  <input type="color" id="color-bg" />
+                  <code id="hex-bg"></code>
+                </div>
+              </label>
+
+              <label class="color-field">
+                <span>Panel / Kart</span>
+                <div class="color-input-wrap">
+                  <input type="color" id="color-surface" />
+                  <code id="hex-surface"></code>
+                </div>
+              </label>
+
+              <label class="color-field">
+                <span>Metin Rengi</span>
+                <div class="color-input-wrap">
+                  <input type="color" id="color-text" />
+                  <code id="hex-text"></code>
+                </div>
+              </label>
+            </div>
+
+            <div class="sliders-group">
+              <label class="slider-field">
+                <div class="slider-label">
+                  <span>Kart Saydamlığı</span>
+                  <strong id="val-card-opacity">82%</strong>
+                </div>
+                <input type="range" id="range-card-opacity" min="25" max="100" value="82" />
+              </label>
+
+              <label class="slider-field">
+                <div class="slider-label">
+                  <span>Cam Bulanıklığı (Blur)</span>
+                  <strong id="val-glass-blur">14px</strong>
+                </div>
+                <input type="range" id="range-glass-blur" min="0" max="32" value="14" />
+              </label>
+            </div>
+          </div>
+
+          <!-- Sağ Kolon: Özel Duvar Kağıdı Yükleme -->
+          <div class="card">
+            <div class="card-header">
+              <h2>🖼️ Duvar Kağıdı Yükle</h2>
+              <button id="btn-clear-wallpaper" class="btn btn-ghost btn-xs">Kaldır</button>
+            </div>
+
+            <!-- Sürükle Bırak / Dosya Seç -->
+            <div id="dropzone" class="dropzone" tabindex="0">
+              <input type="file" id="input-wallpaper-file" accept="image/*" hidden />
+              <div class="dropzone-icon">📁</div>
+              <p class="dropzone-title">Görseli buraya sürükle veya <span>bilgisayardan seç</span></p>
+              <p class="dropzone-sub">PNG, JPG, WEBP, GIF desteklenir (tarayıcında yerel saklanır)</p>
+            </div>
+
+            <!-- URL ile Yükle -->
+            <form id="form-wallpaper-url" class="url-form">
+              <input
+                type="url"
+                id="input-wallpaper-url"
+                placeholder="veya görsel URL'si yapıştır (https://...)"
+                autocomplete="off"
+              />
+              <button type="submit" class="btn btn-primary">Uygula</button>
+            </form>
+
+            <!-- Duvar Kağıdı Ayarları -->
+            <div class="sliders-group">
+              <label class="slider-field">
+                <div class="slider-label">
+                  <span>Duvar Kağıdı Opaklığı</span>
+                  <strong id="val-wp-opacity">100%</strong>
+                </div>
+                <input type="range" id="range-wp-opacity" min="0" max="100" value="100" />
+              </label>
+
+              <label class="slider-field">
+                <div class="slider-label">
+                  <span>Duvar Kağıdı Bulanıklığı</span>
+                  <strong id="val-wp-blur">0px</strong>
+                </div>
+                <input type="range" id="range-wp-blur" min="0" max="24" value="0" />
+              </label>
+
+              <label class="slider-field">
+                <div class="slider-label">
+                  <span>Karartma Katmanı</span>
+                  <strong id="val-wp-dim">30%</strong>
+                </div>
+                <input type="range" id="range-wp-dim" min="0" max="85" value="30" />
+              </label>
+
+              <label class="select-field">
+                <span>Sığdırma Modu</span>
+                <select id="select-wp-fit">
+                  <option value="cover">Ekrana Doldur (Cover)</option>
+                  <option value="contain">Tam Sığdır (Contain)</option>
+                  <option value="repeat">Döşe (Tile)</option>
+                </select>
+              </label>
+            </div>
+
+            <hr class="divider" />
+
+            <!-- Kayıtlı / Hazır Duvar Kağıtları -->
+            <div class="card-header">
+              <h3>Kayıtlı &amp; Hazır Duvar Kağıtları</h3>
+            </div>
+            <div id="wallpaper-gallery" class="wallpaper-gallery"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Sekme 2: Önizleme Paneli -->
+      <section id="tab-overview" class="tab-panel">
+        <div class="stats-grid">
+          <div class="card stat-card">
+            <span class="stat-label">Aktif Tema</span>
+            <strong id="preview-theme-name" class="stat-value">Gece Mavisi</strong>
+          </div>
+          <div class="card stat-card">
+            <span class="stat-label">Duvar Kağıdı</span>
+            <strong id="preview-wp-status" class="stat-value">Hazır</strong>
+          </div>
+          <div class="card stat-card">
+            <span class="stat-label">Cam Efekti</span>
+            <strong id="preview-glass-status" class="stat-value">14px</strong>
+          </div>
+        </div>
+
+        <div class="card" style="margin-top: 1.25rem;">
+          <div class="card-header">
+            <h2>Bileşen Önizlemesi</h2>
+            <span class="badge">Canlı</span>
+          </div>
+          <p style="color: var(--text-secondary); margin-bottom: 1rem;">
+            Seçtiğin tema renkleri ve yüklediğin duvar kağıdı, paneldeki tüm kartlara, butonlara ve form elemanlarına otomatik uygulanır.
+          </p>
+          <div class="preview-actions">
+            <button class="btn btn-primary">Ana Buton</button>
+            <button class="btn btn-ghost">İkincil Buton</button>
+            <button class="btn btn-danger">Uyarı Butonu</button>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Bildirim Toast -->
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>

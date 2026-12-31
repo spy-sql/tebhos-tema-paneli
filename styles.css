@@ -1,0 +1,86 @@
+/* ==========================================================================
+   TEBHOS — Özel Duvar Kağıdı & Tema (styles.css)
+   ========================================================================== */
+
+:root {
+  --tebhos-wallpaper: tebhos-theme-asset("nightcig.gif");
+  --tebhos-wallpaper-opacity: 1;
+  --tebhos-wallpaper-size: cover;
+  --tebhos-accent: #5865f2;
+  --tebhos-scrim: rgba(8, 10, 16, 0.52);
+}
+
+/* 1. Duvar kağıdını en alta yerleştir (videoların ve yazıların üstüne binmesin) */
+html,
+body {
+  background: transparent !important;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background-image: var(--tebhos-wallpaper);
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: var(--tebhos-wallpaper-size);
+  opacity: var(--tebhos-wallpaper-opacity);
+  filter: contrast(1.1) saturate(1.25) brightness(0.75);
+}
+
+/* Yazıların rahat okunması için hafif koyu perde */
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background: var(--tebhos-scrim);
+}
+
+/* 2. Profil, modal, menü, tooltip, nav ve header HARİÇ ana akış/sohbet katmanlarını şeffaf yap */
+#root,
+#app-mount,
+main,
+section,
+aside,
+aside > div,
+div:not(nav):not(nav *):not(header):not(header *):not([role="dialog"]):not([role="dialog"] *):not([aria-modal="true"]):not([aria-modal="true"] *):not([role="menu"]):not([role="menu"] *):not([role="tooltip"]):not([role="tooltip"] *):not([class*="tooltip" i]):not([class*="tooltip" i] *):not([class*="modal" i]):not([class*="modal" i] *):not([class*="profile" i]):not([class*="profile" i] *):not([class*="popout" i]):not([class*="popout" i] *):not([class*="popover" i]):not([class*="popover" i] *):not([class*="dropdown" i]):not([class*="dropdown" i] *):not([class*="invite" i]):not([class*="invite" i] *):not([class*="embed" i]):not([class*="embed" i] *):not([class*="card" i]):not([class*="card" i] *):not([class*="preview" i]):not([class*="preview" i] *):not([class*="badge" i]):not([class*="avatar" i]):not([class*="banner" i]):not([class*="status" i]):not([class*="toast" i]) {
+  background-color: transparent !important;
+}
+
+/* Sohbetteki tarih ayırıcılarının (31 Aralık 2026 Perşembe) siyah kutusunu kaldır */
+[role="separator"],
+[role="separator"] *,
+[class*="divider" i] > span {
+  background-color: transparent !important;
+}
+
+/* Ana uygulama duvar kağıdının üstünde kalsın */
+#root,
+#app-mount {
+  position: relative;
+  z-index: 1;
+}
+
+/* Seçim ve kaydırma çubukları */
+::selection {
+  background: var(--tebhos-accent);
+  color: #ffffff;
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.18);
+  border-radius: 999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--tebhos-accent);
+}

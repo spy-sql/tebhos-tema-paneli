@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TEBHOS — Duvar Kağıdı &amp; Tema Oluşturucu</title>
+  <style>
+    :root {
+      --bg: #0b0e17;
+      --card: #131826;
+      --border: rgba(255, 255, 255, 0.12);
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #5865f2;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      padding: 2rem 1.25rem;
+    }
+    .wrap {
+      max-width: 980px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.25rem;
+    }
+    .header {
+      grid-column: 1 / -1;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+    .header h1 { font-size: 1.45rem; }
+    .header p { color: var(--muted); font-size: 0.9rem; margin-top: 0.25rem; }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 1.25rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+    .card h2 { font-size: 1.05rem; }
+    .dropzone {
+      border: 2px dashed var(--border);
+      border-radius: 12px;
+      padding: 1.5rem 1rem;
+      text-align: center;
+      cursor: pointer;
+      transition: border-color 0.2s, background 0.2s;
+    }
+    .dropzone:hover, .dropzone.drag {
+      border-color: var(--accent);
+      background: rgba(88, 101, 242, 0.08);
+    }
+    .dropzone span { color: var(--accent); text-decoration: underline; }
+    .field { display: flex; flex-direction: column; gap: 0.35rem; font-size: 0.85rem; color: var(--muted); }
+    .field-row { display: flex; justify-content: space-between; align-items: center; }
+    .field-row strong { color: var(--text); }
+    input[type="url"], select {
+      width: 100%;
+      padding: 0.55rem 0.75rem;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: rgba(0, 0, 0, 0.25);
+      color: var(--text);
+      outline: none;
+    }
+    input[type="range"] { width: 100%; accent-color: var(--accent); }
+    input[type="color"] { width: 42px; height: 32px; border: none; background: transparent; cursor: pointer; }
+    .presets { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.5rem; }
+    .preset-btn {
+      padding: 0.5rem;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.04);
+      color: var(--text);
+      font-size: 0.8rem;
+      cursor: pointer;
+    }
+    .preset-btn:hover { border-color: var(--accent); }
+    .preview-box {
+      position: relative;
+      height: 240px;
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      background: #0e1015;
+      display: grid;
+      grid-template-columns: 64px 1fr;
+    }
+    .preview-sidebar { background: rgba(18, 20, 28, 0.92); border-right: 1px solid var(--border); }
+    .preview-chat { padding: 1rem; display: flex; flex-direction: column; gap: 0.6rem; }
+    .preview-msg {
+      height: 14px;
+      border-radius: 6px;
+      background: rgba(255, 255, 255, 0.14);
+      width: 70%;
+    }
+    .preview-msg.short { width: 45%; }
+    .preview-wp {
+      position: absolute;
+      inset: -12px;
+      pointer-events: none;
+      background-position: center;
+      background-repeat: no-repeat;
+      background-size: cover;
+    }
+    .actions { display: flex; flex-wrap: wrap; gap: 0.6rem; }
+    .btn {
+      padding: 0.65rem 1rem;
+      border-radius: 8px;
+      border: 1px solid transparent;
+      font-weight: 600;
+      font-size: 0.86rem;
+      cursor: pointer;
+    }
+    .btn-primary { background: var(--accent); color: #fff; flex: 1; }
+    .btn-ghost { background: rgba(255, 255, 255, 0.07); border-color: var(--border); color: var(--text); }
+    .toast {
+      position: fixed; bottom: 1.25rem; right: 1.25rem;
+      background: #1e293b; border: 1px solid var(--accent); color: #fff;
+      padding: 0.7rem 1rem; border-radius: 10px; font-size: 0.85rem;
+      opacity: 0; transform: translateY(10px); transition: 0.2s; pointer-events: none;
+    }
+    .toast.show { opacity: 1; transform: translateY(0); }
+    @media (max-width: 780px) { .wrap { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="header">
+      <div>
+        <h1>TEBHOS — Duvar Kağıdı &amp; Tema Oluşturucu</h1>
+        <p>Görselini yükle, ayarını yap ve <strong>styles.css</strong> dosyasının üzerine kaydet; TEBHOS anında güncellenir.</p>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>1. Duvar Kağıdı &amp; Renk Seç</h2>
+
+      <div id="dropzone" class="dropzone">
+        <input id="file-input" type="file" accept="image/*" hidden />
+        <div>📁 Görseli buraya sürükle veya <span>bilgisayardan seç</span></div>
+      </div>
+
+      <label class="field">
+        <span>veya Görsel URL'si</span>
+        <input id="url-input" type="url" placeholder="https://ornek.com/arkaplan.jpg" />
+      </label>
+
+      <div class="field">
+        <div class="field-row"><span>Duvar Kağıdı Opaklığı</span><strong id="val-opacity">28%</strong></div>
+        <input id="range-opacity" type="range" min="5" max="85" value="28" />
+      </div>
+
+      <div class="field">
+        <div class="field-row"><span>Bulanıklık (Blur)</span><strong id="val-blur">0px</strong></div>
+        <input id="range-blur" type="range" min="0" max="20" value="0" />
+      </div>
+
+      <div class="field">
+        <div class="field-row"><span>Vurgu Rengi</span><strong id="val-accent">#5865f2</strong></div>
+        <input id="color-accent" type="color" value="#5865f2" />
+      </div>
+
+      <div class="field">
+        <span>Hazır Renk Tonları</span>
+        <div class="presets">
+          <button class="preset-btn" data-accent="#5865f2" data-tint="rgba(10,12,20,0.18)">Gece Mavisi</button>
+          <button class="preset-btn" data-accent="#c026d3" data-tint="rgba(24,8,38,0.22)">Siber Mor</button>
+          <button class="preset-btn" data-accent="#10b981" data-tint="rgba(6,24,18,0.20)">Zümrüt</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>2. Canlı Önizleme &amp; TEBHOS'a Aktar</h2>
+
+      <div class="preview-box">
+        <div class="preview-sidebar"></div>
+        <div class="preview-chat">
+          <div class="preview-msg"></div>
+          <div class="preview-msg short"></div>
+          <div class="preview-msg"></div>
+        </div>
+        <div id="preview-wp" class="preview-wp"></div>
+      </div>
+
+      <div class="actions">
+        <button id="btn-save-css" class="btn btn-primary">💾 styles.css Olarak Kaydet</button>
+        <button id="btn-copy-css" class="btn btn-ghost">📋 Hızlı CSS Kopyala</button>
+      </div>
+
+      <p style="font-size: 0.8rem; color: var(--muted); line-height: 1.45;">
+        <strong>Nasıl uygulanır?</strong><br>
+        • <b>styles.css Olarak Kaydet</b>'e basıp <code>tebhos-tema-paneli\styles.css</code> dosyasının üzerine kaydettiğinde TEBHOS klasörü izlediği için tema anında değişir.<br>
+        • Alternatif olarak <b>Hızlı CSS Kopyala</b> deyip TEBHOS'ta <em>Ayarlar → Temalar → Hızlı CSS</em> içine yapıştırabilirsin.
+      </p>
+    </div>
+  </div>
+
+  <div id="toast" class="toast"></div>
+
+  <script>
+    let wallpaperCss = `radial-gradient(circle at 20% 20%, rgba(88, 101, 242, 0.55) 0%, transparent 45%), radial-gradient(circle at 80% 30%, rgba(168, 85, 247, 0.45) 0%, transparent 50%), radial-gradient(circle at 50% 85%, rgba(6, 182, 212, 0.4) 0%, #090d16 75%)`;
+    let tint = "rgba(10, 12, 20, 0.18)";
+
+    const dropzone = document.getElementById("dropzone");
+    const fileInput = document.getElementById("file-input");
+    const urlInput = document.getElementById("url-input");
+    const rangeOpacity = document.getElementById("range-opacity");
+    const rangeBlur = document.getElementById("range-blur");
+    const colorAccent = document.getElementById("color-accent");
+    const previewWp = document.getElementById("preview-wp");
+    const toast = document.getElementById("toast");
+
+    function showToast(msg) {
+      toast.textContent = msg;
+      toast.classList.add("show");
+      setTimeout(() => toast.classList.remove("show"), 2500);
+    }
+
+    function updatePreview() {
+      const op = Number(rangeOpacity.value) / 100;
+      const blur = Number(rangeBlur.value);
+      document.getElementById("val-opacity").textContent = `${rangeOpacity.value}%`;
+      document.getElementById("val-blur").textContent = `${blur}px`;
+      document.getElementById("val-accent").textContent = colorAccent.value;
+
+      previewWp.style.backgroundImage = wallpaperCss;
+      previewWp.style.opacity = op;
+      previewWp.style.filter = `blur(${blur}px)`;
+    }
+
+    function generateCSS() {
+      const op = (Number(rangeOpacity.value) / 100).toFixed(2);
+      const blur = `${rangeBlur.value}px`;
+      const accent = colorAccent.value;
+      return `/* TEBHOS — Özel Tema & Duvar Kağıdı */
+:root {
+  --tebhos-wallpaper: ${wallpaperCss};
+  --tebhos-wallpaper-opacity: ${op};
+  --tebhos-wallpaper-blur: ${blur};
+  --tebhos-wallpaper-size: cover;
+  --tebhos-accent: ${accent};
+  --tebhos-tint: ${tint};
+  --tebhos-scrollbar: rgba(255, 255, 255, 0.18);
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: -20px;
+  z-index: 999999;
+  pointer-events: none;
+  background-image: var(--tebhos-wallpaper);
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: var(--tebhos-wallpaper-size);
+  opacity: var(--tebhos-wallpaper-opacity);
+  filter: blur(var(--tebhos-wallpaper-blur));
+  transition: opacity 0.25s ease, filter 0.25s ease;
+}
+
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 999998;
+  pointer-events: none;
+  background: var(--tebhos-tint);
+}
+
+::selection {
+  background: var(--tebhos-accent);
+  color: #ffffff;
+}
+
+::-webkit-scrollbar { width: 8px; height: 8px; }
+::-webkit-scrollbar-thumb { background: var(--tebhos-scrollbar); border-radius: 999px; }
+::-webkit-scrollbar-thumb:hover { background: var(--tebhos-accent); }
+`;
+    }
+
+    function handleFile(file) {
+      if (!file || !file.type.startsWith("image/")) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        wallpaperCss = `url("${reader.result}")`;
+        updatePreview();
+        showToast("Görsel yüklendi!");
+      };
+      reader.readAsDataURL(file);
+    }
+
+    dropzone.addEventListener("click", () => fileInput.click());
+    fileInput.addEventListener("change", (e) => handleFile(e.target.files[0]));
+    dropzone.addEventListener("dragover", (e) => { e.preventDefault(); dropzone.classList.add("drag"); });
+    dropzone.addEventListener("dragleave", () => dropzone.classList.remove("drag"));
+    dropzone.addEventListener("drop", (e) => {
+      e.preventDefault();
+      dropzone.classList.remove("drag");
+      handleFile(e.dataTransfer.files[0]);
+    });
+
+    urlInput.addEventListener("input", () => {
+      const val = urlInput.value.trim();
+      if (val) {
+        wallpaperCss = `url("${val}")`;
+        updatePreview();
+      }
+    });
+
+    [rangeOpacity, rangeBlur, colorAccent].forEach((el) => el.addEventListener("input", updatePreview));
+
+    document.querySelectorAll(".preset-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        colorAccent.value = btn.dataset.accent;
+        tint = btn.dataset.tint;
+        updatePreview();
+      });
+    });
+
+    document.getElementById("btn-copy-css").addEventListener("click", async () => {
+      await navigator.clipboard.writeText(generateCSS());
+      showToast("CSS kopyalandı! TEBHOS Hızlı CSS'e yapıştırabilirsin.");
+    });
+
+    document.getElementById("btn-save-css").addEventListener("click", async () => {
+      const css = generateCSS();
+      if (window.showSaveFilePicker) {
+        try {
+          const handle = await window.showSaveFilePicker({
+            suggestedName: "styles.css",
+            types: [{ description: "CSS Dosyası", accept: { "text/css": [".css"] } }],
+          });
+          const writable = await handle.createWritable();
+          await writable.write(css);
+          await writable.close();
+          showToast("styles.css kaydedildi! TEBHOS güncellendi.");
+          return;
+        } catch (err) {
+          if (err.name === "AbortError") return;
+        }
+      }
+      const blob = new Blob([css], { type: "text/css" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = "styles.css";
+      a.click();
+      URL.revokeObjectURL(a.href);
+      showToast("styles.css indirildi! Klasöre taşıyabilirsin.");
+    });
+
+    updatePreview();
+  </script>
+</body>
+</html>
