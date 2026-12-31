@@ -104,6 +104,16 @@ nav [class*="bg-black"] {
   background-color: transparent !important;
 }
 
+/* Yazıyor göstergesi (composerStatus / typingIndicator) arka planını ve gradyanını tamamen kaldır */
+[data-flx^="channel.typing-users"],
+[data-flx^="channel.typing-users"] *,
+[class*="composerStatus"],
+[class*="composerStatus"] *,
+[class*="typingIndicator"],
+[class*="typingIndicator"] * {
+  background: transparent !important;
+}
+
 /* Seçim ve kaydırma çubukları */
 ::selection {
   background: var(--tebhos-accent);
