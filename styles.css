@@ -3,14 +3,14 @@
    ========================================================================== */
 
 :root {
-  --tebhos-wallpaper: tebhos-theme-asset("nightcig.gif");
+  --tebhos-wallpaper: tebhos-theme-asset("sasuke.jpg");
   --tebhos-wallpaper-opacity: 1;
   --tebhos-wallpaper-size: cover;
   --tebhos-accent: #5865f2;
   --tebhos-scrim: rgba(8, 10, 16, 0.52);
 }
 
-/* 1. Duvar kağıdını en alta yerleştir (videoların ve yazıların üstüne binmesin) */
+/* 1. Duvar kağıdını en alta yerleştir (GPU katmanında, tek katman olarak) */
 html,
 body {
   background: transparent !important;
@@ -20,24 +20,15 @@ body::before {
   content: "";
   position: fixed;
   inset: 0;
-  z-index: 0;
+  z-index: -1;
   pointer-events: none;
-  background-image: var(--tebhos-wallpaper);
+  background-image: linear-gradient(var(--tebhos-scrim), var(--tebhos-scrim)), var(--tebhos-wallpaper);
   background-position: center;
   background-repeat: no-repeat;
   background-size: var(--tebhos-wallpaper-size);
   opacity: var(--tebhos-wallpaper-opacity);
-  filter: contrast(1.1) saturate(1.25) brightness(0.75);
-}
-
-/* Yazıların rahat okunması için hafif koyu perde */
-body::after {
-  content: "";
-  position: fixed;
-  inset: 0;
-  z-index: 0;
-  pointer-events: none;
-  background: var(--tebhos-scrim);
+  transform: translateZ(0);
+  contain: strict;
 }
 
 /* 2. Profil, modal, menü, otomatik tamamlama (@ / #), tooltip, nav ve header HARİÇ ana akış/sohbet katmanlarını şeffaf yap */
@@ -47,8 +38,21 @@ main,
 section,
 aside,
 aside > div,
-div:not(nav):not(nav *):not(header):not(header *):not([role="dialog"]):not([role="dialog"] *):not([aria-modal="true"]):not([aria-modal="true"] *):not([role="menu"]):not([role="menu"] *):not([role="listbox"]):not([role="listbox"] *):not([role="option"]):not([role="option"] *):not([role="tooltip"]):not([role="tooltip"] *):not([class*="tooltip" i]):not([class*="tooltip" i] *):not([class*="modal" i]):not([class*="modal" i] *):not([class*="profile" i]):not([class*="profile" i] *):not([class*="popout" i]):not([class*="popout" i] *):not([class*="popover" i]):not([class*="popover" i] *):not([class*="dropdown" i]):not([class*="dropdown" i] *):not([class*="autocomplete" i]):not([class*="autocomplete" i] *):not([class*="suggest" i]):not([class*="suggest" i] *):not([class*="listbox" i]):not([class*="listbox" i] *):not([class*="popup" i]):not([class*="popup" i] *):not([class*="picker" i]):not([class*="picker" i] *):not([class*="typeahead" i]):not([class*="typeahead" i] *):not([class*="bottom-full" i]):not([class*="bottom-full" i] *):not([class*="shadow-lg" i]):not([class*="shadow-lg" i] *):not([class*="shadow-xl" i]):not([class*="shadow-xl" i] *):not([class*="shadow-2xl" i]):not([class*="shadow-2xl" i] *):not([class*="z-40" i]):not([class*="z-40" i] *):not([class*="z-50" i]):not([class*="z-50" i] *):not([class*="invite" i]):not([class*="invite" i] *):not([class*="embed" i]):not([class*="embed" i] *):not([class*="card" i]):not([class*="card" i] *):not([class*="preview" i]):not([class*="preview" i] *):not([class*="badge" i]):not([class*="avatar" i]):not([class*="banner" i]):not([class*="status" i]):not([class*="toast" i]) {
+div:not(nav):not(nav *):not(header):not(header *):not([role="dialog"]):not([role="dialog"] *):not([aria-modal="true"]):not([aria-modal="true"] *):not([role="menu"]):not([role="menu"] *):not([role="listbox"]):not([role="listbox"] *):not([role="tooltip"]):not([role="tooltip"] *):not([data-radix-popper-content-wrapper]):not([data-radix-popper-content-wrapper] *):not([data-floating-ui-portal]):not([data-floating-ui-portal] *):not(em-emoji-picker):not(em-emoji-picker *):not([class*="tooltip" i]):not([class*="tooltip" i] *):not([class*="modal" i]):not([class*="modal" i] *):not([class*="profile" i]):not([class*="profile" i] *):not([class*="popout" i]):not([class*="popout" i] *):not([class*="popover" i]):not([class*="popover" i] *):not([class*="dropdown" i]):not([class*="dropdown" i] *):not([class*="autocomplete" i]):not([class*="autocomplete" i] *):not([class*="suggest" i]):not([class*="suggest" i] *):not([class*="listbox" i]):not([class*="listbox" i] *):not([class*="picker" i]):not([class*="picker" i] *):not([class*="bottom-full" i]):not([class*="bottom-full" i] *):not([class*="shadow-lg" i]):not([class*="shadow-lg" i] *):not([class*="shadow-xl" i]):not([class*="shadow-xl" i] *):not([class*="shadow-2xl" i]):not([class*="shadow-2xl" i] *):not([class*="invite" i]):not([class*="invite" i] *):not([class*="embed" i]):not([class*="embed" i] *):not([class*="card" i]):not([class*="card" i] *):not([class*="toast" i]):not([class*="toast" i] *):not([role="option"]):not([class*="badge" i]):not([class*="avatar" i]):not([class*="banner" i]):not([class*="status" i]) {
   background-color: transparent !important;
+}
+
+/* 3. Emoji seçici her zaman ayarlar ve profil düzenleme modallarının üzerinde açılsın */
+em-emoji-picker,
+[class*="emoji-picker" i],
+[class*="emojiPicker" i],
+[class*="emoji_picker" i],
+[data-radix-popper-content-wrapper],
+[data-floating-ui-portal],
+[class*="picker" i][class*="fixed" i],
+[class*="picker" i][class*="absolute" i],
+[class*="picker" i][class*="shadow" i] {
+  z-index: 99999 !important;
 }
 
 /* Sohbetteki tarih ayırıcılarının (31 Aralık 2026 Perşembe) siyah kutusunu kaldır */
@@ -56,13 +60,6 @@ div:not(nav):not(nav *):not(header):not(header *):not([role="dialog"]):not([role
 [role="separator"] *,
 [class*="divider" i] > span {
   background-color: transparent !important;
-}
-
-/* Ana uygulama duvar kağıdının üstünde kalsın */
-#root,
-#app-mount {
-  position: relative;
-  z-index: 1;
 }
 
 /* Seçim ve kaydırma çubukları */
