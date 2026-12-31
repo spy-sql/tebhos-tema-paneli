@@ -55,19 +55,20 @@ div:not(
   [role="listbox"], [role="listbox"] *,
   [role="tooltip"], [role="tooltip"] *,
   [role="option"],
-  [class*="modal"], [class*="modal"] *,
-  [class*="profile"], [class*="profile"] *,
-  [class*="popout"], [class*="popout"] *,
-  [class*="popover"], [class*="popover"] *,
-  [class*="dropdown"], [class*="dropdown"] *,
-  [class*="tooltip"], [class*="tooltip"] *,
-  [class*="autocomplete"], [class*="autocomplete"] *,
-  [class*="picker"], [class*="picker"] *,
-  [class*="bottom-full"], [class*="bottom-full"] *,
-  [class*="card"], [class*="card"] *,
-  [class*="embed"], [class*="embed"] *,
-  [class*="invite"], [class*="invite"] *,
-  [class*="badge"], [class*="avatar"], [class*="banner"], [class*="status"], [class*="toast"]
+  [class*="modal" i], [class*="modal" i] *,
+  [class*="profile" i], [class*="profile" i] *,
+  [class*="popout" i], [class*="popout" i] *,
+  [class*="popover" i], [class*="popover" i] *,
+  [class*="dropdown" i], [class*="dropdown" i] *,
+  [class*="tooltip" i], [class*="tooltip" i] *,
+  [class*="autocomplete" i], [class*="autocomplete" i] *,
+  [class*="picker" i], [class*="picker" i] *,
+  [class*="bottom-full" i], [class*="bottom-full" i] *,
+  [class*="card" i], [class*="card" i] *,
+  [class*="embed" i], [class*="embed" i] *,
+  [class*="invite" i], [class*="invite" i] *,
+  [class*="badge" i], [class*="avatar" i], [class*="banner" i], [class*="status" i], [class*="toast" i],
+  [data-flx^="ui.base-avatar"], [data-flx^="ui.base-avatar"] *
 ) {
   background-color: transparent !important;
 }
@@ -90,7 +91,7 @@ em-emoji-picker,
 [role="separator"] *,
 [class*="divider" i] > span,
 [class*="nameplate" i] *,
-[class*="typing" i],
+[class*="typing" i]:not([data-flx^="ui.base-avatar"]):not([data-flx^="ui.base-avatar"] *),
 main textarea,
 main [contenteditable="true"],
 main [role="textbox"],
@@ -102,8 +103,9 @@ nav [class*="bg-black"] {
   background-color: transparent !important;
 }
 
+/* Avatarın durum/yazıyor kutusu: kutu şeffaf kalır, içindeki baloncuk ve noktalar korunur */
 [data-flx="ui.base-avatar.status-container"],
-[class*="statusContainer"] {
+[class*="BaseAvatar" i] [class*="statusContainer" i] {
   background: transparent !important;
   border-color: transparent !important;
   box-shadow: none !important;
@@ -111,12 +113,20 @@ nav [class*="bg-black"] {
 
 /* Yazıyor göstergesi (composerStatus / typingIndicator) arka planını ve gradyanını tamamen kaldır */
 [data-flx^="channel.typing-users"],
-[data-flx^="channel.typing-users"] *,
+[data-flx^="channel.typing-users"] *:not([data-flx^="ui.base-avatar"]):not([data-flx^="ui.base-avatar"] *),
 [class*="composerStatus"],
-[class*="composerStatus"] *,
+[class*="composerStatus"] *:not([data-flx^="ui.base-avatar"]):not([data-flx^="ui.base-avatar"] *),
 [class*="typingIndicator"],
-[class*="typingIndicator"] * {
+[class*="typingIndicator"] *:not([data-flx^="ui.base-avatar"]):not([data-flx^="ui.base-avatar"] *) {
   background: transparent !important;
+}
+
+/* Avatar üzerindeki "yazıyor" baloncuğu ve üç nokta: durum rengi ve beyaz noktalar korunur */
+[data-flx^="ui.base-avatar"] [class*="typingBubble" i] {
+  background-color: var(--avatar-status-color, var(--status-online, #23a55a)) !important;
+}
+[data-flx^="ui.base-avatar"] [class*="typingDot" i] {
+  background-color: #ffffff !important;
 }
 
 /* Seçim ve kaydırma çubukları */
