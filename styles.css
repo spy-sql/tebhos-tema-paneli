@@ -28,6 +28,8 @@ body::before {
   background-size: var(--tebhos-wallpaper-size);
   opacity: var(--tebhos-wallpaper-opacity);
   transform: translateZ(0);
+  will-change: transform;
+  backface-visibility: hidden;
   contain: strict;
 }
 
@@ -38,7 +40,31 @@ main,
 section,
 aside,
 aside > div,
-div:not(nav):not(nav *):not(header):not(header *):not([role="dialog"]):not([role="dialog"] *):not([aria-modal="true"]):not([aria-modal="true"] *):not([role="menu"]):not([role="menu"] *):not([role="listbox"]):not([role="listbox"] *):not([role="tooltip"]):not([role="tooltip"] *):not([data-radix-popper-content-wrapper]):not([data-radix-popper-content-wrapper] *):not([data-floating-ui-portal]):not([data-floating-ui-portal] *):not(em-emoji-picker):not(em-emoji-picker *):not([class*="tooltip" i]):not([class*="tooltip" i] *):not([class*="modal" i]):not([class*="modal" i] *):not([class*="profile" i]):not([class*="profile" i] *):not([class*="popout" i]):not([class*="popout" i] *):not([class*="popover" i]):not([class*="popover" i] *):not([class*="dropdown" i]):not([class*="dropdown" i] *):not([class*="autocomplete" i]):not([class*="autocomplete" i] *):not([class*="suggest" i]):not([class*="suggest" i] *):not([class*="listbox" i]):not([class*="listbox" i] *):not([class*="picker" i]):not([class*="picker" i] *):not([class*="bottom-full" i]):not([class*="bottom-full" i] *):not([class*="shadow-lg" i]):not([class*="shadow-lg" i] *):not([class*="shadow-xl" i]):not([class*="shadow-xl" i] *):not([class*="shadow-2xl" i]):not([class*="shadow-2xl" i] *):not([class*="invite" i]):not([class*="invite" i] *):not([class*="embed" i]):not([class*="embed" i] *):not([class*="card" i]):not([class*="card" i] *):not([class*="toast" i]):not([class*="toast" i] *):not([role="option"]):not([class*="badge" i]):not([class*="avatar" i]):not([class*="banner" i]):not([class*="status" i]) {
+div:not(
+  nav, nav *,
+  header, header *,
+  [role="dialog"], [role="dialog"] *,
+  [aria-modal="true"], [aria-modal="true"] *,
+  [role="menu"], [role="menu"] *,
+  [role="listbox"], [role="listbox"] *,
+  [role="tooltip"], [role="tooltip"] *,
+  [role="option"],
+  [class*="modal"], [class*="modal"] *,
+  [class*="profile"], [class*="profile"] *,
+  [class*="popout"], [class*="popout"] *,
+  [class*="popover"], [class*="popover"] *,
+  [class*="dropdown"], [class*="dropdown"] *,
+  [class*="tooltip"], [class*="tooltip"] *,
+  [class*="autocomplete"], [class*="autocomplete"] *,
+  [class*="picker"], [class*="picker"] *,
+  [class*="bottom-full"], [class*="bottom-full"] *,
+  [class*="shadow-xl"], [class*="shadow-xl"] *,
+  [class*="shadow-2xl"], [class*="shadow-2xl"] *,
+  [class*="card"], [class*="card"] *,
+  [class*="embed"], [class*="embed"] *,
+  [class*="invite"], [class*="invite"] *,
+  [class*="badge"], [class*="avatar"], [class*="banner"], [class*="status"], [class*="toast"]
+) {
   background-color: transparent !important;
 }
 
