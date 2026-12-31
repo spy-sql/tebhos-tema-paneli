@@ -64,8 +64,6 @@ div:not(
   [class*="autocomplete"], [class*="autocomplete"] *,
   [class*="picker"], [class*="picker"] *,
   [class*="bottom-full"], [class*="bottom-full"] *,
-  [class*="shadow-xl"], [class*="shadow-xl"] *,
-  [class*="shadow-2xl"], [class*="shadow-2xl"] *,
   [class*="card"], [class*="card"] *,
   [class*="embed"], [class*="embed"] *,
   [class*="invite"], [class*="invite"] *,
@@ -92,7 +90,15 @@ em-emoji-picker,
 [role="separator"] *,
 [class*="divider" i] > span,
 [class*="nameplate" i] *,
-[class*="typing" i] {
+[class*="typing" i],
+main textarea,
+main [contenteditable="true"],
+main [role="textbox"],
+section textarea,
+section [contenteditable="true"],
+section [role="textbox"],
+aside [class*="bg-black"],
+nav [class*="bg-black"] {
   background-color: transparent !important;
 }
 
